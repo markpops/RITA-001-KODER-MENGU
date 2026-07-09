@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>RITA | AI Nose Alignment Beep Guidance + Shutter Sound</title>
+<style>
+:root{
+  --bg:#06111f;--panel:#0d1b2e;--panel2:#10223b;--line:#23405f;
+  --text:#edf5ff;--muted:#9ab0cd;--green:#2df28a;--cyan:#35d7ff;
+  --yellow:#ffd166;--red:#ff5570;--white:#fff;--shadow:0 14px 42px rgba(0,0,0,.36)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{min-height:100%;display:flex;flex-direction:column;background:radial-gradient(circle at top left,#102849 0,#07111f 46%,#040912 100%)}
+header{position:sticky;top:0;z-index:20;background:rgba(6,17,31,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:58px;height:58px;display:grid;place-items:center}.mark svg{width:58px;height:58px;filter:drop-shadow(0 0 14px rgba(45,242,138,.22))}.brand h1{margin:0;font-size:25px;letter-spacing:.08em;line-height:1}.brand small{display:block;color:#c7d7ed;font-size:11px;margin-top:4px}.pillset{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{border:1px solid rgba(45,242,138,.38);color:var(--green);padding:7px 10px;border-radius:999px;font-size:12px;background:rgba(45,242,138,.08);white-space:nowrap}.pill.warn{border-color:rgba(255,209,102,.45);color:var(--yellow);background:rgba(255,209,102,.08)}.pill.red{border-color:rgba(255,85,112,.45);color:var(--red);background:rgba(255,85,112,.08)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:0 12px 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--muted);padding:10px 12px;border-radius:14px;font-weight:800;font-size:12px;white-space:nowrap}.tab.active{background:rgba(45,242,138,.12);border-color:rgba(45,242,138,.45);color:var(--green)}
+main{flex:1;padding:14px;max-width:1220px;width:100%;margin:0 auto}.grid{display:grid;grid-template-columns:1fr;gap:14px}.card{background:linear-gradient(180deg,rgba(16,31,53,.96),rgba(10,22,38,.96));border:1px solid rgba(255,255,255,.08);border-radius:22px;box-shadow:var(--shadow);padding:14px}.card h2,.card h3{margin:0 0 12px}.card h2{font-size:18px}.card h3{font-size:15px;color:#cfe1ff}.hint{color:var(--muted);font-size:12px;line-height:1.45;margin:8px 0 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.field label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}select,input,textarea{width:100%;background:#081527;color:var(--text);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:12px;font-size:15px;outline:none}input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--green)}.btn{border:0;border-radius:15px;padding:12px 14px;font-weight:900;font-size:14px;color:#06101d;background:linear-gradient(135deg,var(--green),#7dffc0);box-shadow:0 8px 24px rgba(45,242,138,.22);cursor:pointer}.btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none;filter:saturate(.75)}.btn.secondary{background:rgba(255,255,255,.07);color:var(--text);border:1px solid rgba(255,255,255,.12);box-shadow:none}.btn.warn{background:linear-gradient(135deg,var(--yellow),#fff0a5)}.btn.red{background:linear-gradient(135deg,var(--red),#ff9cad);color:white}.btnbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.stage{position:relative;width:100%;aspect-ratio:3/4;min-height:430px;overflow:hidden;border-radius:22px;background:#050a12;border:1px solid rgba(255,255,255,.1)}.stage video,.stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage video{z-index:1;background:#050a12}.stage canvas{z-index:2;touch-action:none}.placeholder{position:absolute;inset:0;z-index:0;display:grid;place-items:center;text-align:center;color:var(--muted);padding:24px;background:radial-gradient(circle at 50% 20%,rgba(53,215,255,.12),transparent 42%)}.badge{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.52);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 10px;font-size:12px;color:#dfeeff;z-index:4}.score{position:absolute;right:12px;top:12px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.42);color:var(--yellow);border-radius:999px;padding:7px 10px;font-weight:900;font-size:12px;z-index:4}.score.ready{background:rgba(45,242,138,.14);border-color:rgba(45,242,138,.45);color:var(--green);animation:pulse 1.05s ease-in-out infinite}.score.lost{background:rgba(255,85,112,.14);border-color:rgba(255,85,112,.45);color:var(--red)}.command{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.64);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 12px;font-weight:900;color:#fff;z-index:4;text-align:center;letter-spacing:.02em}.command.ready{border-color:rgba(45,242,138,.55);color:var(--green)}.command.warn{border-color:rgba(255,209,102,.55);color:var(--yellow)}.command.capture-ready{cursor:pointer;box-shadow:0 0 0 2px rgba(45,242,138,.18),0 0 24px rgba(45,242,138,.22)}.command.capture-locked{cursor:not-allowed}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:11px}.metric span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}.metric b{font-size:18px;color:var(--text)}.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;color:#d9e8ff}.dot{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;margin-right:8px}.dot.yellow{background:var(--yellow)}.dot.red{background:var(--red)}.dot.cyan{background:var(--cyan)}.footer-note{padding:18px 14px;color:var(--muted);font-size:11px;text-align:center}.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;margin-bottom:10px}.switch input{width:auto}.photo-preview{display:none;width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.1);margin-top:12px}.meter{height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:7px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green));border-radius:999px;transition:width .18s ease}
+
+.case-panel{border:1px solid rgba(53,215,255,.18);background:rgba(53,215,255,.06);border-radius:18px;padding:12px;margin:0 0 14px}
+.case-path{font-size:12px;color:#cfe1ff;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 10px;margin-top:8px;word-break:break-word}
+.case-status{font-size:12px;color:var(--yellow);margin-top:8px;min-height:16px;line-height:1.35}
+.case-log{display:grid;gap:8px;max-height:250px;overflow:auto;margin-top:10px;padding-right:3px}
+.case-entry{display:grid;grid-template-columns:56px 1fr;gap:9px;align-items:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px}
+.case-entry img{width:56px;height:74px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#050a12}
+.case-entry b{display:block;font-size:12px;color:#edf5ff;margin-bottom:3px}
+.case-entry span{display:block;font-size:11px;color:var(--muted);line-height:1.25}
+hr.soft{border:0;border-top:1px solid rgba(255,255,255,.08);margin:14px 0}
+
+@media(min-width:900px){main{padding:18px}.grid.desktop{grid-template-columns:320px 1fr 350px}.stage{min-height:650px}.tabs{justify-content:center}.tab{font-size:13px;padding:11px 16px}}
+@media(max-width:540px){.topbar{align-items:flex-start}.pillset{display:none}.brand h1{font-size:22px}.brand small{font-size:10px;max-width:250px;line-height:1.25}.mark,.mark svg{width:50px;height:50px}.row{grid-template-columns:1fr}.btnbar{display:grid;grid-template-columns:1fr 1fr}.btn{width:100%}.stage{min-height:500px}.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark" aria-label="RITA R nose logo">
+        <svg viewBox="0 0 96 96" role="img">
+          <path d="M23 82V15h27c14 0 24 9 24 22 0 10-5 17-14 20l18 25H62L46 59h-8v23H23Z" fill="none" stroke="#2df28a" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M39 23h10c7 0 12 5 12 12s-5 12-12 12H39" fill="none" stroke="#35d7ff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M54 14c12 10 17 24 14 38-2 11-11 17-20 24" fill="none" stroke="#eaf2ff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="60" r="3.5" fill="#ffd166"/>
+        </svg>
+      </div>
+      <div><h1>RITA</h1><small>Rhinoplasty Intraoperative Target Assessment<br/>Koder &amp; Mengu</small></div>
+    </div>
+    <div class="pillset">
+      <div class="pill red" id="cameraState">Camera inactive</div>
+      <div class="pill warn" id="modelState">AI model loading</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-view="frontal">Frontal</button>
+    <button class="tab" data-view="right">Right Profile</button>
+    <button class="tab" data-view="left">Left Profile</button>
+    <button class="tab" data-view="basal">Basal View</button>
+  </div>
+</header>
+
+<main>
+  <div class="grid desktop">
+    <section class="card">
+      <h2>Capture Setup</h2>
+
+      <div class="case-panel">
+        <h3>Patient Case Folder</h3>
+        <div class="row">
+          <div class="field">
+            <label>Patient first name</label>
+            <input id="patientFirst" type="text" autocomplete="off" placeholder="First name" />
+          </div>
+          <div class="field">
+            <label>Patient last name</label>
+            <input id="patientLast" type="text" autocomplete="off" placeholder="Last name" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Patient ID / chart no. optional</label>
+          <input id="patientCode" type="text" autocomplete="off" placeholder="Optional ID" />
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Age</label>
+            <input id="patientAge" type="number" inputmode="numeric" min="0" max="120" placeholder="Age" />
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <select id="patientGender">
+              <option value="" selected>Select</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other</option>
+              <option value="not-specified">Not specified</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Case phase</label>
+            <select id="phaseSelect">
+              <option value="preop" selected>Pre-op</option>
+              <option value="intraop">Intraoperative</option>
+              <option value="postop">Post-op</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Photo type</label>
+            <select id="photoVariantSelect">
+              <option value="original-capture" selected>Original capture</option>
+              <option value="edited-target">Edited target / DST</option>
+              <option value="alignment-overlay">Alignment overlay</option>
+            </select>
+          </div>
+        </div>
+        <label class="switch"><span>Auto-save captured photo to case</span><input id="autoSaveToggle" type="checkbox" checked /></label>
+        <div class="btnbar">
+          <button id="saveCaseBtn" class="btn secondary">Save to Patient Case</button>
+          <button id="exportCaseBtn" class="btn warn">Export Patient Folder</button>
+          <button id="clearCaseBtn" class="btn red">Clear Case</button>
+        </div>
+        <div class="case-path" id="casePath">Case folder: enter patient name</div>
+        <div class="case-status" id="caseStatus"></div>
+        <div class="case-log" id="caseLog"></div>
+      </div>
+      <hr class="soft" />
+      <div class="field">
+        <label>Camera</label>
+        <select id="cameraSelect"><option value="environment">Back camera preferred</option><option value="user">Front camera</option></select>
+        <div class="hint" id="cameraHint">Camera starts after permission. If the preferred camera fails, RITA will try a generic camera fallback.</div>
+      </div>
+      <div class="field">
+        <label>Interface language</label>
+        <select id="languageSelect"><option value="en" selected>English only</option></select>
+      </div>
+      <div class="field">
+        <label>Target face size / distance</label>
+        <input id="distance" type="range" min="42" max="82" value="58" />
+        <div class="hint">Lower values accept a more distant clinical framing. Increase only for close nasal detail.</div>
+      </div>
+      <div class="field">
+        <label>Nose template height</label>
+        <input id="templateSize" type="range" min="48" max="82" value="62" />
+      </div>
+      <label class="switch"><span>AI face + nose recognition</span><input id="aiToggle" type="checkbox" checked /></label>
+      <label class="switch"><span>Beep-only alignment guidance</span><input id="beepToggle" type="checkbox" checked /></label>
+      <label class="switch"><span>Camera shutter sound after capture</span><input id="shutterToggle" type="checkbox" checked /></label>
+      <label class="switch"><span>Show landmark vectors</span><input id="landmarkToggle" type="checkbox" checked /></label>
+      <div class="btnbar">
+        <button id="startBtn" class="btn">Start Camera</button>
+        <button id="switchBtn" class="btn secondary">Switch</button>
+        <button id="refreshCamerasBtn" class="btn secondary">Refresh Cameras</button>
+        <button id="resetBtn" class="btn secondary">Reset</button>
+      </div>
+      <p class="hint">The app uses visual commands plus beep-only alignment feedback. Capture remains locked until face size, angle, yaw, stability, and nasal-tip alignment are correct. A camera shutter sound plays after each capture when enabled. No spoken voice commands are used.</p>
+    </section>
+
+    <section class="card">
+      <h2>Live Nose-Centered Alignment</h2>
+      <div class="stage" id="stage">
+        <div class="placeholder">Start the camera. RITA will search for the face and nose, then guide the nasal tip into the yellow target.</div>
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="badge" id="modeBadge">AI nose tracking</div>
+        <div class="score lost" id="readyScore">NO CAMERA</div>
+        <div class="command warn capture-locked" id="commandBox" role="button" tabindex="0" aria-disabled="true">START CAMERA</div>
+      </div>
+      <div class="btnbar">
+        <button id="captureBtn" class="btn warn" disabled>ALIGN FIRST</button>
+        <button id="downloadBtn" class="btn secondary">Download Last Photo</button>
+      </div>
+      <img id="preview" class="photo-preview" alt="Captured preview" />
+    </section>
+
+    <section class="card">
+      <h2>Recognition Status</h2>
+      <div class="metrics">
+        <div class="metric"><span>Face/Nose</span><b id="mDetect">--</b></div>
+        <div class="metric"><span>Nose X / Y</span><b id="mNose">--</b></div>
+        <div class="metric"><span>Roll angle</span><b id="mRoll">--</b></div>
+        <div class="metric"><span>Size</span><b id="mSize">--</b></div>
+        <div class="metric"><span>Yaw / Turn</span><b id="mYaw">--</b></div>
+        <div class="metric"><span>Stability</span><b id="mStable">--</b><div class="meter"><i id="stableBar"></i></div></div>
+      </div>
+      <h3 style="margin-top:16px">Tracked landmarks</h3>
+      <div class="list">
+        <div class="item"><span><i class="dot yellow"></i>Nasal tip target</span><b>Yellow</b></div>
+        <div class="item"><span><i class="dot cyan"></i>Bridge + midline vector</span><b>Cyan</b></div>
+        <div class="item"><span><i class="dot"></i>Alar / nostril line</span><b>Green</b></div>
+        <div class="item"><span><i class="dot red"></i>Move direction</span><b>Arrows</b></div>
+      </div>
+      <p class="hint">This browser prototype provides alignment assistance only. It is not a validated surgical landmark-recognition or clinical decision system.</p>
+    </section>
+  </div>
+</main>
+<div class="footer-note">RITA prototype | AI-assisted visual alignment + beep-only guidance | not for independent clinical decision-making</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+<script>
+const video = document.getElementById('video');
+const canvas = document.getElementById('overlay');
+const ctx = canvas.getContext('2d');
+const stage = document.getElementById('stage');
+const startBtn = document.getElementById('startBtn');
+const switchBtn = document.getElementById('switchBtn');
+const refreshCamerasBtn = document.getElementById('refreshCamerasBtn');
+const captureBtn = document.getElementById('captureBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const resetBtn = document.getElementById('resetBtn');
+const cameraSelect = document.getElementById('cameraSelect');
+const cameraState = document.getElementById('cameraState');
+const modelState = document.getElementById('modelState');
+const commandBox = document.getElementById('commandBox');
+const readyScore = document.getElementById('readyScore');
+const modeBadge = document.getElementById('modeBadge');
+const distanceSlider = document.getElementById('distance');
+const templateSizeSlider = document.getElementById('templateSize');
+const beepToggle = document.getElementById('beepToggle');
+const shutterToggle = document.getElementById('shutterToggle');
+const aiToggle = document.getElementById('aiToggle');
+const landmarkToggle = document.getElementById('landmarkToggle');
+const languageSelect = document.getElementById('languageSelect');
+const preview = document.getElementById('preview');
+const mDetect = document.getElementById('mDetect'), mNose = document.getElementById('mNose'), mRoll = document.getElementById('mRoll'), mSize = document.getElementById('mSize'), mYaw = document.getElementById('mYaw'), mStable = document.getElementById('mStable'), stableBar = document.getElementById('stableBar');
+
+const patientFirst = document.getElementById('patientFirst');
+const patientLast = document.getElementById('patientLast');
+const patientCode = document.getElementById('patientCode');
+const patientAge = document.getElementById('patientAge');
+const patientGender = document.getElementById('patientGender');
+const cameraHint = document.getElementById('cameraHint');
+const phaseSelect = document.getElementById('phaseSelect');
+const photoVariantSelect = document.getElementById('photoVariantSelect');
+const autoSaveToggle = document.getElementById('autoSaveToggle');
+const saveCaseBtn = document.getElementById('saveCaseBtn');
+const exportCaseBtn = document.getElementById('exportCaseBtn');
+const clearCaseBtn = document.getElementById('clearCaseBtn');
+const casePath = document.getElementById('casePath');
+const caseStatus = document.getElementById('caseStatus');
+const caseLog = document.getElementById('caseLog');
+
+
+let stream = null, view = 'frontal', facing = 'environment', lastPhoto = null, lastOriginalPhoto = null, audioCtx = null;
+let faceMesh = null, modelReady = false, modelFailed = false, processing = false;
+let lastLandmarks = null, lastLandmarkAt = 0, lastProcessAt = 0;
+let lastBeepAt = 0, lastReadyBeepAt = 0, lastShutterAt = 0;
+let stableSince = 0, lastCommandKey = 'startCamera';
+let alignmentReady = false;
+
+const SAY = {
+  en: {
+    startCamera:'START CAMERA', loading:'AI NOSE MODEL LOADING', noFace:'CENTER THE FACE AND NOSE',
+    closer:'MOVE CLOSER', farther:'MOVE BACK', left:'SHIFT LEFT', right:'SHIFT RIGHT', up:'MOVE UP', down:'MOVE DOWN',
+    levelLeft:'LEVEL CAMERA LEFT', levelRight:'LEVEL CAMERA RIGHT', turnLeft:'TURN FACE SLIGHTLY LEFT', turnRight:'TURN FACE SLIGHTLY RIGHT',
+    hold:'HOLD STILL', ready:'PERFECT POSITION - TAKE PHOTO', manual:'AI MODEL OFF - TEMPLATE MODE', align:'ALIGN NASAL TIP WITH YELLOW TARGET', captured:'PHOTO CAPTURED'
+  }
+};
+function L(key){ return SAY.en[key] || key; }
+
+function setPill(el, text, state){
+  el.textContent = text; el.classList.remove('warn','red');
+  if(state === 'warn') el.classList.add('warn');
+  if(state === 'red') el.classList.add('red');
+}
+function fitCanvas(){
+  const r = stage.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const needW = Math.round(r.width*dpr), needH = Math.round(r.height*dpr);
+  if(canvas.width !== needW || canvas.height !== needH){
+    canvas.width = needW; canvas.height = needH;
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', fitCanvas); fitCanvas();
+
+function beep(freq=660, duration=80, gain=0.04, minGap=320){
+  if(!beepToggle.checked) return;
+  const now = performance.now(); if(now - lastBeepAt < minGap) return; lastBeepAt = now;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator(); const g = audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.value = freq; g.gain.value = gain;
+    osc.connect(g); g.connect(audioCtx.destination); osc.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration/1000);
+    osc.stop(audioCtx.currentTime + duration/1000 + 0.02);
+  }catch(e){}
+}
+function readyBeep(){
+  const now = performance.now();
+  if(now - lastReadyBeepAt < 2400) return;
+  lastReadyBeepAt = now;
+  beep(840,90,.055,0);
+  setTimeout(()=>beep(1080,120,.055,0),130);
+}
+function cameraShutterSound(){
+  if(shutterToggle && !shutterToggle.checked) return;
+  const nowMs = performance.now();
+  if(nowMs - lastShutterAt < 260) return;
+  lastShutterAt = nowMs;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const makeClick = (delay, freq, dur, gainValue) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, t + delay);
+      g.gain.setValueAtTime(gainValue, t + delay);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + delay + dur);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t + delay);
+      osc.stop(t + delay + dur + 0.015);
+    };
+    makeClick(0.000, 1550, 0.028, 0.075);
+    makeClick(0.045, 720, 0.045, 0.055);
+    if(audioCtx.createBufferSource){
+      const dur = 0.055;
+      const buffer = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for(let i=0;i<data.length;i++){
+        data[i] = (Math.random()*2-1) * Math.pow(1 - i/data.length, 2.2);
+      }
+      const src = audioCtx.createBufferSource();
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.035, t + 0.010);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.010 + dur);
+      src.buffer = buffer; src.connect(g); g.connect(audioCtx.destination);
+      src.start(t + 0.010); src.stop(t + 0.010 + dur);
+    }
+  }catch(e){}
+}
+function capturedBeep(){
+  if(shutterToggle && shutterToggle.checked){ cameraShutterSound(); return; }
+  if(!beepToggle.checked) return;
+  beep(900,70,.05,0);
+  setTimeout(()=>beep(1150,80,.05,0),110);
+  setTimeout(()=>beep(1350,90,.05,0),230);
+}
+function alignmentBeep(key, ready=false){
+  if(key === 'captured'){ capturedBeep(); return; }
+  if(!beepToggle.checked) return;
+  if(ready || key === 'ready'){ readyBeep(); return; }
+  if(key === 'hold') beep(760,42,.020,720);
+  else if(key === 'noFace') beep(330,75,.032,1500);
+  else if(key === 'loading') beep(410,55,.022,1400);
+  else if(key === 'startCamera' || key === 'manual') beep(300,70,.024,1600);
+  else if(key === 'closer' || key === 'farther') beep(450,65,.027,760);
+  else if(['left','right','up','down','levelLeft','levelRight','turnLeft','turnRight'].includes(key)) beep(540,52,.026,520);
+}
+function setCommand(key, ready=false, warn=false){
+  lastCommandKey = key;
+  commandBox.textContent = L(key);
+  commandBox.classList.toggle('ready', ready);
+  commandBox.classList.toggle('warn', warn && !ready);
+  alignmentBeep(key, ready);
+}
+function setCaptureReady(isReady){
+  alignmentReady = !!isReady;
+  if(captureBtn){
+    captureBtn.disabled = !alignmentReady;
+    captureBtn.textContent = alignmentReady ? 'PERFECT POSITION - TAKE PHOTO' : 'ALIGN FIRST';
+    captureBtn.classList.toggle('secondary', !alignmentReady);
+    captureBtn.classList.toggle('warn', alignmentReady);
+    captureBtn.title = alignmentReady ? 'All alignment conditions are verified. Tap to capture.' : 'Capture is locked until face size, angle, yaw, stability, and nasal-tip alignment are correct.';
+  }
+  if(commandBox){
+    commandBox.classList.toggle('capture-ready', alignmentReady);
+    commandBox.classList.toggle('capture-locked', !alignmentReady);
+    commandBox.setAttribute('aria-disabled', alignmentReady ? 'false' : 'true');
+    commandBox.title = alignmentReady ? 'Tap to capture the photo.' : 'Keep aligning until the position becomes ready.';
+  }
+}
+function flashCapturedButton(){
+  if(!captureBtn) return;
+  captureBtn.disabled = true;
+  captureBtn.textContent = 'PHOTO CAPTURED';
+  captureBtn.classList.remove('secondary');
+  captureBtn.classList.add('warn');
+  if(commandBox){
+    commandBox.classList.remove('capture-ready');
+    commandBox.classList.add('capture-locked');
+    commandBox.setAttribute('aria-disabled','true');
+  }
+}
+
+
+const CASE_DB_NAME = 'RITA_PATIENT_CASES_V1';
+const CASE_STORE = 'photos';
+let caseDBPromise = null;
+
+function cleanFolderPart(value){
+  // Browser-safe sanitizing. Avoids Unicode property regex so older Safari/iOS versions do not break the whole script.
+  let s = String(value || '').trim();
+  s = s.replace(/ı/g,'i').replace(/İ/g,'I')
+       .replace(/[ğĞ]/g,'g').replace(/[üÜ]/g,'u')
+       .replace(/[şŞ]/g,'s').replace(/[öÖ]/g,'o').replace(/[çÇ]/g,'c');
+  if(s.normalize) s = s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+  return s.replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,80);
+}
+function currentPatient(){
+  const first = cleanFolderPart(patientFirst.value);
+  const last = cleanFolderPart(patientLast.value);
+  const code = cleanFolderPart(patientCode.value);
+  const ageRaw = String(patientAge.value || '').trim();
+  const age = ageRaw ? Math.max(0, Math.min(120, Number(ageRaw) || 0)) : '';
+  const gender = patientGender.value || '';
+  const folder = [last, first, code].filter(Boolean).join('_') || 'Unnamed_Patient';
+  const key = folder.toLowerCase();
+  return {first,last,code,age,gender,folder,key};
+}
+function phaseLabel(value){
+  return value === 'preop' ? 'Pre-op' : value === 'postop' ? 'Post-op' : 'Intraoperative';
+}
+function variantLabel(value){
+  if(value === 'edited-target') return 'Edited target / DST';
+  if(value === 'alignment-overlay') return 'Alignment overlay';
+  return 'Original capture';
+}
+function genderLabel(value){
+  if(value === 'female') return 'Female';
+  if(value === 'male') return 'Male';
+  if(value === 'other') return 'Other';
+  if(value === 'not-specified') return 'Not specified';
+  return '';
+}
+function setCaseStatus(text, good=false){
+  caseStatus.textContent = text || '';
+  caseStatus.style.color = good ? 'var(--green)' : 'var(--yellow)';
+}
+function updateCasePath(){
+  const p = currentPatient();
+  const phase = phaseSelect.value;
+  const variant = photoVariantSelect.value;
+  casePath.textContent = `Case folder: RITA_Cases/${p.folder}/${phase}/${variant}/`;
+}
+function escapeHTML(value){
+  return String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function dataURLToBlob(dataURL){
+  const parts = dataURL.split(',');
+  const mime = (parts[0].match(/:(.*?);/) || [,'image/png'])[1];
+  const binary = atob(parts[1]);
+  const len = binary.length;
+  const bytes = new Uint8Array(len);
+  for(let i=0;i<len;i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], {type:mime});
+}
+function openCaseDB(){
+  if(caseDBPromise) return caseDBPromise;
+  caseDBPromise = new Promise((resolve,reject)=>{
+    if(!window.indexedDB){ reject(new Error('IndexedDB is not available in this browser.')); return; }
+    const req = indexedDB.open(CASE_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      const store = db.createObjectStore(CASE_STORE, {keyPath:'id'});
+      store.createIndex('patientKey','patientKey',{unique:false});
+      store.createIndex('createdAt','createdAt',{unique:false});
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return caseDBPromise;
+}
+async function putCasePhoto(record){
+  const db = await openCaseDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(CASE_STORE,'readwrite');
+    tx.objectStore(CASE_STORE).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function getCasePhotos(patientKey){
+  const db = await openCaseDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(CASE_STORE,'readonly');
+    const store = tx.objectStore(CASE_STORE);
+    const index = store.index('patientKey');
+    const req = index.getAll(patientKey);
+    req.onsuccess = () => resolve((req.result || []).sort((a,b)=>a.createdAt.localeCompare(b.createdAt)));
+    req.onerror = () => reject(req.error);
+  });
+}
+async function deleteCasePhotos(patientKey){
+  const db = await openCaseDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(CASE_STORE,'readwrite');
+    const store = tx.objectStore(CASE_STORE);
+    const index = store.index('patientKey');
+    const req = index.getAllKeys(patientKey);
+    req.onsuccess = () => {
+      (req.result || []).forEach(key=>store.delete(key));
+    };
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function caseFileName(record, n=0){
+  const stamp = new Date(record.createdAt).toISOString().replace(/[:.]/g,'-');
+  const viewPart = cleanFolderPart(record.view || 'view');
+  return `${record.patientFolder}_${record.phase}_${record.variant}_${viewPart}_${stamp}_${String(n+1).padStart(2,'0')}.png`;
+}
+async function renderCaseLog(){
+  updateCasePath();
+  const p = currentPatient();
+  if(!p.first && !p.last){
+    caseLog.innerHTML = '<div class="hint">Enter patient name to create a case folder.</div>';
+    return;
+  }
+  try{
+    const photos = await getCasePhotos(p.key);
+    if(!photos.length){
+      caseLog.innerHTML = '<div class="hint">No photos saved in this patient case yet.</div>';
+      return;
+    }
+    caseLog.innerHTML = photos.slice().reverse().map(rec => `
+      <div class="case-entry">
+        <img src="${rec.dataUrl}" alt="Saved case photo" />
+        <div>
+          <b>${escapeHTML(phaseLabel(rec.phase))} · ${escapeHTML(variantLabel(rec.variant))}</b>
+          <span>${escapeHTML(rec.view)} view · ${new Date(rec.createdAt).toLocaleString()}</span>
+          <span>${escapeHTML(rec.patientFolder)}${rec.patientAge || rec.patientGender ? ' · ' + escapeHTML([rec.patientAge ? ('Age ' + rec.patientAge) : '', genderLabel(rec.patientGender)].filter(Boolean).join(' · ')) : ''}</span>
+        </div>
+      </div>
+    `).join('');
+  }catch(err){
+    caseLog.innerHTML = '<div class="hint">Local case library is not available in this browser.</div>';
+  }
+}
+async function saveCurrentPhoto(){
+  if(!lastPhoto && !lastOriginalPhoto){
+    setCaseStatus('Capture a photo before saving.');
+    return false;
+  }
+  const p = currentPatient();
+  if(!p.first || !p.last){
+    setCaseStatus('Enter patient first and last name before saving.');
+    return false;
+  }
+  const selectedVariant = photoVariantSelect.value;
+  const dataUrl = selectedVariant === 'original-capture' && lastOriginalPhoto ? lastOriginalPhoto : lastPhoto;
+  const record = {
+    id: `${p.key}_${Date.now()}_${Math.random().toString(36).slice(2)}`,
+    patientKey: p.key,
+    patientFolder: p.folder,
+    patientFirst: p.first,
+    patientLast: p.last,
+    patientCode: p.code,
+    patientAge: p.age,
+    patientGender: p.gender,
+    phase: phaseSelect.value,
+    variant: selectedVariant,
+    view,
+    dataUrl,
+    createdAt: new Date().toISOString()
+  };
+  try{
+    await putCasePhoto(record);
+    setCaseStatus(`Saved to RITA_Cases/${p.folder}/${record.phase}/${record.variant}/`, true);
+    await renderCaseLog();
+    return true;
+  }catch(err){
+    console.error(err);
+    setCaseStatus('Could not save locally. Use Download Last Photo as a fallback.');
+    return false;
+  }
+}
+async function exportPatientFolder(){
+  const p = currentPatient();
+  if(!p.first || !p.last){
+    setCaseStatus('Enter patient first and last name before exporting.');
+    return;
+  }
+  if(!window.JSZip){
+    setCaseStatus('ZIP export library is unavailable. Connect to the internet or use Download Last Photo.');
+    return;
+  }
+  try{
+    const photos = await getCasePhotos(p.key);
+    if(!photos.length){
+      setCaseStatus('No saved photos found for this patient case.');
+      return;
+    }
+    const zip = new JSZip();
+    const root = zip.folder(`RITA_Cases/${p.folder}`);
+    const manifest = {
+      patientFolder:p.folder,
+      patientFirst:p.first,
+      patientLast:p.last,
+      patientCode:p.code,
+      patientAge:p.age,
+      patientGender:p.gender,
+      exportedAt:new Date().toISOString(),
+      note:'RITA browser prototype export. Confirm data privacy and institutional storage rules before clinical use.',
+      photos:photos.map((rec,i)=>({
+        file:caseFileName(rec,i),
+        phase:rec.phase,
+        variant:rec.variant,
+        view:rec.view,
+        createdAt:rec.createdAt
+      }))
+    };
+    root.file('manifest.json', JSON.stringify(manifest,null,2));
+    root.file('README.txt',
+`RITA Patient Case Export
+Patient folder: ${p.folder}
+Age: ${p.age || 'not entered'}
+Gender: ${genderLabel(p.gender) || 'not entered'}
+Exported: ${new Date().toLocaleString()}
+
+Folder structure:
+preop/original-capture
+preop/edited-target
+preop/alignment-overlay
+intraop/original-capture
+intraop/edited-target
+intraop/alignment-overlay
+postop/original-capture
+postop/edited-target
+postop/alignment-overlay
+
+This browser prototype stores images locally in the browser until exported. It is not a hospital PACS, EMR, or validated clinical archiving system.`);
+    photos.forEach((rec,i)=>{
+      root.folder(rec.phase).folder(rec.variant).file(caseFileName(rec,i), dataURLToBlob(rec.dataUrl));
+    });
+    const blob = await zip.generateAsync({type:'blob'});
+    downloadBlob(blob, `${p.folder}_RITA_patient_folder.zip`);
+    setCaseStatus(`Exported ${photos.length} photo(s) as a patient folder ZIP.`, true);
+  }catch(err){
+    console.error(err);
+    setCaseStatus('Export failed. Please try again or download the last photo manually.');
+  }
+}
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2500);
+}
+
+function isSecureCameraContext(){
+  // Camera access is normally allowed only on HTTPS, localhost, or approved local contexts.
+  // Some browsers allow file:// and some do not, so we do not block file:// here.
+  return window.isSecureContext || location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+}
+function setCameraHint(text, good=false){
+  if(!cameraHint) return;
+  cameraHint.textContent = text;
+  cameraHint.style.color = good ? 'var(--green)' : 'var(--muted)';
+}
+function cameraIsLive(){
+  return !!(stream && stream.active && video.srcObject === stream && video.readyState >= 2 && video.videoWidth > 0);
+}
+function stopCamera(){
+  setCaptureReady(false);
+  if(stream){
+    try{ stream.getTracks().forEach(t=>t.stop()); }catch(e){}
+  }
+  stream = null;
+  video.srcObject = null;
+  lastLandmarks = null;
+  lastLandmarkAt = 0;
+}
+function selectedCameraValue(){
+  return cameraSelect.value || 'environment';
+}
+async function refreshCameraList(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices){
+    setCameraHint('Camera device listing is not available in this browser.');
+    return;
+  }
+  try{
+    const current = selectedCameraValue();
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cams = devices.filter(d=>d.kind === 'videoinput');
+    const base = [
+      {value:'environment', label:'Back camera preferred'},
+      {value:'user', label:'Front camera'},
+      {value:'any', label:'Any available camera'}
+    ];
+    cameraSelect.innerHTML = '';
+    base.forEach(opt=>{
+      const o=document.createElement('option'); o.value=opt.value; o.textContent=opt.label; cameraSelect.appendChild(o);
+    });
+    cams.forEach((d,i)=>{
+      const o=document.createElement('option');
+      o.value='device:'+d.deviceId;
+      o.textContent=d.label || `Camera ${i+1}`;
+      cameraSelect.appendChild(o);
+    });
+    const values = Array.from(cameraSelect.options).map(o=>o.value);
+    cameraSelect.value = values.includes(current) ? current : (cams.length ? 'device:'+cams[0].deviceId : 'environment');
+    setCameraHint(cams.length ? `Detected ${cams.length} camera device(s).` : 'No named camera devices detected yet. Start Camera may request permission first.', !!cams.length);
+  }catch(err){
+    setCameraHint('Could not refresh camera list. You can still try Start Camera.');
+    console.warn(err);
+  }
+}
+function buildCameraAttempts(){
+  const value = selectedCameraValue();
+  const attempts = [];
+  if(value.startsWith('device:')){
+    const id = value.slice(7);
+    attempts.push({audio:false, video:{deviceId:{exact:id}, width:{ideal:1280}, height:{ideal:720}}});
+    attempts.push({audio:false, video:{deviceId:{ideal:id}}});
+  }else if(value === 'user' || value === 'environment'){
+    facing = value;
+    attempts.push({audio:false, video:{facingMode:{ideal:value}, width:{ideal:1280}, height:{ideal:720}}});
+    attempts.push({audio:false, video:{facingMode:{ideal:value}}});
+  }
+  attempts.push({audio:false, video:{width:{ideal:1280}, height:{ideal:720}}});
+  attempts.push({audio:false, video:true});
+  return attempts;
+}
+async function playVideoFromStream(s){
+  video.setAttribute('autoplay','');
+  video.setAttribute('playsinline','');
+  video.setAttribute('webkit-playsinline','');
+  video.muted = true;
+  video.srcObject = s;
+  await new Promise((resolve)=>{
+    if(video.readyState >= 1) resolve();
+    else video.onloadedmetadata = () => resolve();
+  });
+  const playPromise = video.play();
+  if(playPromise && typeof playPromise.then === 'function') await playPromise;
+}
+async function startCamera(options={}){
+  unlockAudio();
+  const keepExisting = !!options.keepExisting;
+  if(cameraIsLive() && keepExisting){
+    setPill(cameraState,'Camera active','ok');
+    setCameraHint(`${phaseLabel(phaseSelect.value)} mode is using the active live camera.`, true);
+    return true;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setPill(cameraState,'Camera unsupported','red');
+    setCameraHint('Camera API is not available. Use Safari/Chrome/Edge over HTTPS, localhost, or a supported local context.');
+    setCommand('startCamera',false,true);
+    return false;
+  }
+  if(!isSecureCameraContext()){
+    setPill(cameraState,'Secure context needed','red');
+    setCameraHint('Camera access requires HTTPS, localhost, or a supported local file context.');
+    setCommand('startCamera',false,true);
+    return false;
+  }
+  stopCamera();
+  const attempts = buildCameraAttempts();
+  let lastError = null;
+  for(const constraints of attempts){
+    try{
+      setPill(cameraState,'Requesting permission','warn');
+      setCameraHint(`Starting live camera for ${phaseLabel(phaseSelect.value)} mode...`);
+      const s = await navigator.mediaDevices.getUserMedia(constraints);
+      await playVideoFromStream(s);
+      stream = s;
+      const track = stream.getVideoTracks()[0];
+      const label = track && track.label ? track.label : 'Camera active';
+      setPill(cameraState,'Camera active','ok');
+      setCameraHint(`${phaseLabel(phaseSelect.value)} mode: live camera is active${label ? ' (' + label + ')' : ''}.`, true);
+      fitCanvas();
+      await refreshCameraList();
+      if(aiToggle.checked) ensureFaceMesh();
+      return true;
+    }catch(err){
+      lastError = err;
+      console.warn('Camera attempt failed', constraints, err);
+      try{ if(video.srcObject) video.srcObject.getTracks().forEach(t=>t.stop()); }catch(e){}
+      video.srcObject = null;
+    }
+  }
+  const name = lastError && lastError.name ? lastError.name : 'CameraError';
+  setPill(cameraState,'Camera failed','red');
+  setCameraHint(`Camera could not start: ${name}. Allow camera permission, close other apps using the camera, then tap Refresh Cameras and Start Camera.`);
+  setCommand('startCamera',false,true);
+  console.error(lastError);
+  return false;
+}
+async function ensureCameraForCurrentMode(){
+  if(cameraIsLive()){
+    setPill(cameraState,'Camera active','ok');
+    setCameraHint(`${phaseLabel(phaseSelect.value)} mode: live camera remains active.`, true);
+    return true;
+  }
+  return startCamera({keepExisting:true});
+}
+startBtn.addEventListener('click',()=>{ unlockAudio(); startCamera(); });
+switchBtn.addEventListener('click',()=>{
+  const v = selectedCameraValue();
+  if(v === 'environment') cameraSelect.value = 'user';
+  else if(v === 'user') cameraSelect.value = 'environment';
+  else cameraSelect.value = 'environment';
+  startCamera();
+});
+if(refreshCamerasBtn) refreshCamerasBtn.addEventListener('click',async()=>{ await refreshCameraList(); if(!cameraIsLive()) setCameraHint('Camera list refreshed. Tap Start Camera.'); });
+resetBtn.addEventListener('click',()=>{stableSince=0; lastLandmarks=null; lastLandmarkAt=0; setCaptureReady(false);});
+cameraSelect.addEventListener('change',()=>{ if(cameraIsLive()) startCamera(); });
+phaseSelect.addEventListener('change',()=>{ ensureCameraForCurrentMode(); });
+photoVariantSelect.addEventListener('change',()=>{ ensureCameraForCurrentMode(); });
+aiToggle.addEventListener('change',()=>{ if(aiToggle.checked) ensureFaceMesh(); });
+languageSelect.addEventListener('change',()=>{ commandBox.textContent = L(lastCommandKey); });
+function unlockAudio(){
+  try{ audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if(audioCtx.state === 'suspended') audioCtx.resume(); }catch(e){}
+}
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); b.classList.add('active'); view=b.dataset.view; stableSince=0; setCaptureReady(false); ensureCameraForCurrentMode();
+}));
+
+async function ensureFaceMesh(){
+  if(modelReady || modelFailed || !aiToggle.checked) return;
+  if(!window.FaceMesh){
+    modelFailed = true; setPill(modelState,'AI model unavailable','red'); return;
+  }
+  try{
+    setPill(modelState,'AI model loading','warn'); setCommand('loading',false,true);
+    faceMesh = new FaceMesh({locateFile:(file)=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`});
+    faceMesh.setOptions({maxNumFaces:1, refineLandmarks:true, minDetectionConfidence:0.58, minTrackingConfidence:0.58});
+    faceMesh.onResults(onFaceResults);
+    modelReady = true; setPill(modelState,'AI nose model ready','ok'); analyzeLoop();
+  }catch(err){
+    modelFailed = true; setPill(modelState,'AI model failed','red'); console.error(err);
+  }
+}
+function onFaceResults(results){
+  if(results.multiFaceLandmarks && results.multiFaceLandmarks.length){
+    lastLandmarks = results.multiFaceLandmarks[0]; lastLandmarkAt = performance.now();
+  }
+}
+async function analyzeLoop(){
+  if(!modelReady || !faceMesh) return;
+  const now = performance.now();
+  if(stream && aiToggle.checked && video.readyState >= 2 && !processing && now - lastProcessAt > 70){
+    processing = true; lastProcessAt = now;
+    try{ await faceMesh.send({image:video}); }catch(e){ console.warn(e); }
+    processing = false;
+  }
+  requestAnimationFrame(analyzeLoop);
+}
+
+function clear(){ const r=canvas.getBoundingClientRect(); ctx.clearRect(0,0,r.width,r.height); }
+function line(x1,y1,x2,y2,color='rgba(45,242,138,.95)',width=3,dash=[]){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function circle(x,y,r,color,width=3,fill=false){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2); if(fill){ctx.fillStyle=color;ctx.fill();}else{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}ctx.restore();}
+function text(t,x,y,color='#fff',size=13,align='center'){ctx.save();ctx.font=`900 ${size}px -apple-system,BlinkMacSystemFont,Segoe UI,Arial`;ctx.fillStyle=color;ctx.textAlign=align;ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=5;ctx.fillText(t,x,y);ctx.restore();}
+function arrow(x1,y1,x2,y2,color='rgba(255,85,112,.96)',label=''){
+  line(x1,y1,x2,y2,color,6); const a=Math.atan2(y2-y1,x2-x1), len=18;
+  line(x2,y2,x2-len*Math.cos(a-Math.PI/6),y2-len*Math.sin(a-Math.PI/6),color,6);
+  line(x2,y2,x2-len*Math.cos(a+Math.PI/6),y2-len*Math.sin(a+Math.PI/6),color,6);
+  if(label) text(label,(x1+x2)/2,(y1+y2)/2-12,color,14);
+}
+function roundedRect(x,y,w,h,r,stroke,fill){
+  const rr = Math.min(r,w/2,h/2); ctx.beginPath();
+  ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
+}
+function template(){
+  const w = canvas.getBoundingClientRect().width, h = canvas.getBoundingClientRect().height;
+  const scale = Number(templateSizeSlider.value)/100;
+  const clinicalDistance = Number(distanceSlider.value)/100;
+  const th = h * scale;
+  const tw = th * (view === 'frontal' ? .42 : view === 'basal' ? .62 : .35);
+  return {cx:w/2, cy:h*.48, w:tw, h:th, top:h*.48-th*.48, bottom:h*.48+th*.48,
+    tipX:w/2 + (view==='right'?tw*.20:view==='left'?-tw*.20:0),
+    tipY:h*.48 + (view==='basal'?th*.02:th*.13), idealFaceH:h*clinicalDistance};
+}
+function drawTemplate(t){
+  ctx.save(); ctx.globalAlpha=.16; roundedRect(t.cx-t.w*.75,t.top,t.w*1.5,t.h,28,null,'rgba(45,242,138,.20)'); ctx.restore();
+  ctx.save(); ctx.lineWidth=2; ctx.setLineDash([8,8]); roundedRect(t.cx-t.w*.75,t.top,t.w*1.5,t.h,28,'rgba(45,242,138,.42)',null); ctx.restore();
+  if(view==='frontal') drawFrontal(t); else if(view==='right') drawProfile(t,'right'); else if(view==='left') drawProfile(t,'left'); else drawBasal(t);
+}
+function drawFrontal(t){
+  line(t.cx,t.top,t.cx,t.bottom,'rgba(45,242,138,.95)',3,[7,8]);
+  line(t.cx-t.w*.42,t.top+t.h*.18,t.cx+t.w*.42,t.top+t.h*.18,'rgba(53,215,255,.8)',2,[6,7]);
+  ctx.save();ctx.strokeStyle='rgba(45,242,138,.96)';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();
+  ctx.moveTo(t.cx,t.top+t.h*.10); ctx.bezierCurveTo(t.cx-t.w*.15,t.cy-t.h*.18,t.cx-t.w*.12,t.cy+t.h*.05,t.tipX,t.tipY);
+  ctx.bezierCurveTo(t.cx+t.w*.12,t.cy+t.h*.05,t.cx+t.w*.15,t.cy-t.h*.18,t.cx,t.top+t.h*.10);ctx.stroke();ctx.restore();
+  line(t.cx-t.w*.48,t.cy+t.h*.27,t.cx+t.w*.48,t.cy+t.h*.27,'rgba(45,242,138,.88)',3);
+  line(t.cx-t.w*.18,t.cy+t.h*.39,t.cx+t.w*.18,t.cy+t.h*.39,'rgba(45,242,138,.88)',3);
+  circle(t.tipX,t.tipY,10,'rgba(255,209,102,.95)',3); circle(t.tipX,t.tipY,3,'rgba(255,209,102,.95)',1,true);
+  text('TIP TARGET',t.tipX,t.tipY+30,'#ffd166',12);
+}
+function drawProfile(t,side){
+  const s = side === 'right' ? 1 : -1;
+  line(t.cx,t.top,t.cx,t.bottom,'rgba(45,242,138,.7)',2,[7,8]);
+  ctx.save();ctx.strokeStyle='rgba(45,242,138,.96)';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+  ctx.moveTo(t.cx-s*t.w*.15,t.top+t.h*.08);
+  ctx.bezierCurveTo(t.cx+s*t.w*.05,t.cy-t.h*.28,t.cx+s*t.w*.22,t.cy-t.h*.05,t.tipX,t.tipY);
+  ctx.bezierCurveTo(t.cx+s*t.w*.05,t.cy+t.h*.19,t.cx-s*t.w*.08,t.cy+t.h*.32,t.cx-s*t.w*.16,t.cy+t.h*.42);
+  ctx.stroke();ctx.restore();
+  line(t.cx-s*t.w*.20,t.top+t.h*.14,t.tipX,t.tipY,'rgba(53,215,255,.80)',2,[5,6]);
+  line(t.cx-s*t.w*.22,t.cy+t.h*.29,t.cx+s*t.w*.28,t.cy+t.h*.29,'rgba(45,242,138,.88)',3);
+  circle(t.tipX,t.tipY,10,'rgba(255,209,102,.95)',3); circle(t.tipX,t.tipY,3,'rgba(255,209,102,.95)',1,true);
+}
+function drawBasal(t){
+  line(t.cx,t.top+t.h*.12,t.cx,t.bottom-t.h*.1,'rgba(45,242,138,.85)',3,[7,8]);
+  ctx.save();ctx.strokeStyle='rgba(45,242,138,.96)';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();
+  ctx.ellipse(t.cx-t.w*.2,t.cy+t.h*.07,t.w*.18,t.h*.17,-.1,0,Math.PI*2);
+  ctx.ellipse(t.cx+t.w*.2,t.cy+t.h*.07,t.w*.18,t.h*.17,.1,0,Math.PI*2);ctx.stroke();ctx.restore();
+  line(t.cx-t.w*.52,t.cy+t.h*.08,t.cx+t.w*.52,t.cy+t.h*.08,'rgba(45,242,138,.88)',3);
+  line(t.cx,t.cy-t.h*.12,t.cx,t.cy+t.h*.34,'rgba(53,215,255,.82)',2);
+  circle(t.tipX,t.tipY,10,'rgba(255,209,102,.95)',3); circle(t.tipX,t.tipY,3,'rgba(255,209,102,.95)',1,true);
+}
+function mapPoint(lm){
+  const r = canvas.getBoundingClientRect(); const vw = video.videoWidth || r.width; const vh = video.videoHeight || r.height;
+  const scale = Math.max(r.width/vw, r.height/vh); const dw = vw*scale, dh = vh*scale;
+  const ox = (r.width-dw)/2, oy = (r.height-dh)/2;
+  return {x:ox + lm.x*vw*scale, y:oy + lm.y*vh*scale, z:lm.z || 0};
+}
+function avgPoints(indices, lm){
+  let pts = indices.map(i=>lm[i]).filter(Boolean).map(mapPoint); if(!pts.length) return null;
+  return {x:pts.reduce((s,p)=>s+p.x,0)/pts.length, y:pts.reduce((s,p)=>s+p.y,0)/pts.length, z:pts.reduce((s,p)=>s+p.z,0)/pts.length};
+}
+function dist(a,b){ return Math.hypot(a.x-b.x,a.y-b.y); }
+function featureSet(){
+  if(!lastLandmarks || performance.now()-lastLandmarkAt > 850) return null;
+  const lm = lastLandmarks;
+  const noseTip = avgPoints([1,4], lm) || avgPoints([1], lm);
+  const bridge = avgPoints([6,168,197], lm) || avgPoints([6], lm);
+  const nostrilL = avgPoints([98,97,49], lm);
+  const nostrilR = avgPoints([327,326,279], lm);
+  const nostrilMid = avgPoints([98,327], lm);
+  const eyeL = avgPoints([33,133], lm), eyeR = avgPoints([263,362], lm);
+  const cheekL = avgPoints([234,93], lm), cheekR = avgPoints([454,323], lm);
+  const chin = avgPoints([152], lm), forehead = avgPoints([10], lm);
+  if(!noseTip || !bridge || !eyeL || !eyeR || !cheekL || !cheekR || !chin || !forehead) return null;
+  const faceCenter = {x:(cheekL.x+cheekR.x)/2, y:(forehead.y+chin.y)/2};
+  const faceW = Math.max(1, dist(cheekL,cheekR)); const faceH = Math.max(1, dist(forehead,chin));
+  const roll = Math.atan2(eyeR.y-eyeL.y, eyeR.x-eyeL.x)*180/Math.PI;
+  const yaw = (noseTip.x-faceCenter.x)/(faceW*0.5);
+  return {noseTip, bridge, nostrilL, nostrilR, nostrilMid, eyeL, eyeR, cheekL, cheekR, chin, forehead, faceCenter, faceW, faceH, roll, yaw};
+}
+function drawLandmarks(f){
+  if(!f || !landmarkToggle.checked) return;
+  line(f.forehead.x,f.forehead.y,f.bridge.x,f.bridge.y,'rgba(53,215,255,.75)',3,[6,6]);
+  line(f.bridge.x,f.bridge.y,f.noseTip.x,f.noseTip.y,'rgba(53,215,255,.95)',4);
+  if(f.nostrilL && f.nostrilR) line(f.nostrilL.x,f.nostrilL.y,f.nostrilR.x,f.nostrilR.y,'rgba(45,242,138,.9)',4);
+  line(f.eyeL.x,f.eyeL.y,f.eyeR.x,f.eyeR.y,'rgba(255,255,255,.45)',2,[5,6]);
+  circle(f.noseTip.x,f.noseTip.y,9,'rgba(255,209,102,.98)',4); circle(f.noseTip.x,f.noseTip.y,3,'rgba(255,209,102,.98)',1,true);
+  circle(f.bridge.x,f.bridge.y,5,'rgba(53,215,255,.98)',2,true);
+  if(f.nostrilL) circle(f.nostrilL.x,f.nostrilL.y,4,'rgba(45,242,138,.95)',2,true);
+  if(f.nostrilR) circle(f.nostrilR.x,f.nostrilR.y,4,'rgba(45,242,138,.95)',2,true);
+  ctx.save(); ctx.strokeStyle='rgba(45,242,138,.22)'; ctx.lineWidth=2; ctx.setLineDash([8,8]);
+  roundedRect(f.faceCenter.x-f.faceW*.62,f.faceCenter.y-f.faceH*.55,f.faceW*1.24,f.faceH*1.1,22,'rgba(45,242,138,.32)',null); ctx.restore();
+}
+function guide(t, f){
+  const now = performance.now();
+  if(!cameraIsLive()){
+    stableSince=0; setCaptureReady(false); readyScore.textContent='NO CAMERA'; readyScore.className='score lost'; setCommand('startCamera',false,true); updateMetrics(null,t,false); return;
+  }
+  if(aiToggle.checked && !modelReady && !modelFailed){
+    stableSince=0; setCaptureReady(false); readyScore.textContent='LOADING'; readyScore.className='score'; setCommand('loading',false,true); updateMetrics(null,t,false); return;
+  }
+  if(!aiToggle.checked || modelFailed){
+    stableSince=0; setCaptureReady(false); readyScore.textContent='TEMPLATE'; readyScore.className='score'; modeBadge.textContent='Template fallback mode'; setCommand('manual',false,true); updateMetrics(null,t,false); return;
+  }
+  if(!f){
+    stableSince=0; setCaptureReady(false); readyScore.textContent='NO FACE'; readyScore.className='score lost'; modeBadge.textContent='Searching for face + nose';
+    arrow(t.cx-t.w*.95,t.cy,t.cx-t.w*.55,t.cy,'rgba(255,209,102,.88)','CENTER');
+    arrow(t.cx+t.w*.95,t.cy,t.cx+t.w*.55,t.cy,'rgba(255,209,102,.88)','CENTER');
+    setCommand('noFace',false,true); updateMetrics(null,t,false); return;
+  }
+  modeBadge.textContent='AI face + nose tracking';
+  const dx = f.noseTip.x - t.tipX; const dy = f.noseTip.y - t.tipY;
+  const tolX = Math.max(16, t.w*.13); const tolY = Math.max(16, t.h*.055);
+  const sizeTol = t.idealFaceH * 0.18;
+  const sizeErr = f.faceH - t.idealFaceH;
+  const rollTol = 5.8;
+  const yawTol = view === 'frontal' ? 0.25 : 0.42;
+  let key = 'hold'; let ok = true; let warn = false;
+  if(Math.abs(sizeErr) > sizeTol){ key = sizeErr > 0 ? 'farther' : 'closer'; ok = false; }
+  else if(Math.abs(f.roll) > rollTol){ key = f.roll > 0 ? 'levelLeft' : 'levelRight'; ok = false; }
+  else if(view === 'frontal' && Math.abs(f.yaw) > yawTol){ key = f.yaw > 0 ? 'turnRight' : 'turnLeft'; ok = false; }
+  else if(Math.abs(dx) > tolX || Math.abs(dy) > tolY){
+    ok = false;
+    if(Math.abs(dx) > Math.abs(dy)) key = dx > 0 ? 'left' : 'right';
+    else key = dy > 0 ? 'up' : 'down';
+  }
+  if(!ok){ stableSince = 0; }
+  else { if(!stableSince) stableSince = now; key = now-stableSince > 950 ? 'ready' : 'hold'; }
+  const ready = key === 'ready';
+  if(dx > tolX) arrow(f.noseTip.x,f.noseTip.y,f.noseTip.x-78,f.noseTip.y,'rgba(255,85,112,.96)','LEFT');
+  if(dx < -tolX) arrow(f.noseTip.x,f.noseTip.y,f.noseTip.x+78,f.noseTip.y,'rgba(255,85,112,.96)','RIGHT');
+  if(dy > tolY) arrow(f.noseTip.x,f.noseTip.y,f.noseTip.x,f.noseTip.y-78,'rgba(255,85,112,.96)','UP');
+  if(dy < -tolY) arrow(f.noseTip.x,f.noseTip.y,f.noseTip.x,f.noseTip.y+78,'rgba(255,85,112,.96)','DOWN');
+  line(f.noseTip.x,f.noseTip.y,t.tipX,t.tipY, ready ? 'rgba(45,242,138,.62)' : 'rgba(255,209,102,.55)',3,[5,7]);
+  const stablePct = stableSince ? Math.min(100,Math.round((now-stableSince)/950*100)) : 0;
+  readyScore.textContent = ready ? 'READY' : 'ALIGNING'; readyScore.className = ready ? 'score ready' : 'score';
+  setCommand(key, ready, warn);
+  setCaptureReady(ready);
+  updateMetrics(f,t,ready,dx,dy,sizeErr,stablePct);
+}
+function updateMetrics(f,t,ready=false,dx=0,dy=0,sizeErr=0,stablePct=0){
+  if(!f){ mDetect.textContent='No'; mNose.textContent='--'; mRoll.textContent='--'; mSize.textContent='--'; mYaw.textContent='--'; mStable.textContent='--'; stableBar.style.width='0%'; return; }
+  mDetect.textContent='Detected'; mNose.textContent=`${Math.round(dx)} / ${Math.round(dy)} px`;
+  mRoll.textContent=`${f.roll.toFixed(1)}°`; mSize.textContent=`${sizeErr>0?'+':''}${Math.round(sizeErr)} px`;
+  mYaw.textContent=f.yaw.toFixed(2); mStable.textContent=ready?'100%':`${stablePct}%`; stableBar.style.width=(ready?100:stablePct)+'%';
+}
+function draw(){
+  fitCanvas(); clear(); const t = template(); drawTemplate(t); const f = featureSet(); drawLandmarks(f); guide(t,f); requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+async function capture(options={}){
+  if(!options.force && !alignmentReady){
+    setCommand(lastCommandKey || 'align', false, true);
+    setCaptureReady(false);
+    return false;
+  }
+  const r = canvas.getBoundingClientRect(); if(!video.videoWidth){setCommand('startCamera',false,true); setCaptureReady(false); return false;}
+  const raw = document.createElement('canvas'); raw.width = Math.round(r.width*2); raw.height = Math.round(r.height*2); const ro = raw.getContext('2d');
+  const out = document.createElement('canvas'); out.width = raw.width; out.height = raw.height; const o = out.getContext('2d');
+  const vw = video.videoWidth, vh = video.videoHeight; const targetRatio = r.width/r.height; const vRatio = vw/vh;
+  let sx=0,sy=0,sw=vw,sh=vh; if(vRatio>targetRatio){sw=vh*targetRatio;sx=(vw-sw)/2;}else{sh=vw/targetRatio;sy=(vh-sh)/2;}
+  ro.drawImage(video,sx,sy,sw,sh,0,0,raw.width,raw.height);
+  o.drawImage(raw,0,0,out.width,out.height); o.drawImage(canvas,0,0,out.width,out.height);
+  lastOriginalPhoto = raw.toDataURL('image/png');
+  lastPhoto = out.toDataURL('image/png');
+  preview.src = photoVariantSelect.value === 'original-capture' ? lastOriginalPhoto : lastPhoto;
+  preview.style.display='block';
+  setCommand('captured',true,false);
+  stableSince = 0;
+  alignmentReady = false;
+  flashCapturedButton();
+  if(autoSaveToggle.checked) await saveCurrentPhoto();
+  return true;
+}
+async function downloadPhoto(){
+  if(!lastPhoto && !lastOriginalPhoto){const ok = await capture(); if(!ok) return;}
+  const p = currentPatient();
+  const dataUrl = photoVariantSelect.value === 'original-capture' && lastOriginalPhoto ? lastOriginalPhoto : lastPhoto;
+  const a=document.createElement('a'); a.href=dataUrl;
+  const stamp = new Date().toISOString().replace(/[:.]/g,'-');
+  a.download=`${p.folder}_${phaseSelect.value}_${photoVariantSelect.value}_${view}_${stamp}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+captureBtn.addEventListener('click',()=>capture()); downloadBtn.addEventListener('click',downloadPhoto);
+commandBox.addEventListener('click',()=>{ if(alignmentReady) capture(); else if(lastCommandKey !== 'captured') alignmentBeep(lastCommandKey,false); });
+commandBox.addEventListener('keydown',(e)=>{ if((e.key === 'Enter' || e.key === ' ') && alignmentReady){ e.preventDefault(); capture(); } });
+saveCaseBtn.addEventListener('click',saveCurrentPhoto);
+exportCaseBtn.addEventListener('click',exportPatientFolder);
+clearCaseBtn.addEventListener('click',async()=>{
+  const p=currentPatient();
+  if(!p.first || !p.last){ setCaseStatus('Enter patient first and last name before clearing a case.'); return; }
+  await deleteCasePhotos(p.key);
+  setCaseStatus('Patient case cleared from this browser.', true);
+  await renderCaseLog();
+});
+[patientFirst,patientLast,patientCode,patientAge,patientGender,phaseSelect,photoVariantSelect].forEach(el=>{
+  el.addEventListener('input',renderCaseLog);
+  el.addEventListener('change',renderCaseLog);
+});
+renderCaseLog();
+setCaptureReady(false);
+if(navigator.mediaDevices && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ cameraSelect.value='environment'; }
+window.addEventListener('load',()=>{
+  if(window.FaceMesh){ setPill(modelState,'AI model available','warn'); }
+  else { modelFailed = true; setPill(modelState,'AI model unavailable','red'); }
+  refreshCameraList();
+});
+</script>
+</body>
+</html>
